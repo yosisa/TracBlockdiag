@@ -93,6 +93,8 @@ class BlockdiagRenderer(Component):
         type_, fmt, data = self.url.match(req.path_info).groups()
         text = decompress(b64decode(data)).decode('utf-8')
         diag = self.get_diag(type_, text, fmt, self.font)
+        if isinstance(diag, unicode):
+            diag = diag.encode('utf-8')
         req.send(diag, content_types.get(fmt.lower(), ''), status=200)
 
     def make_png_element(self, url, **kwargs):
